@@ -252,6 +252,7 @@ Rich text editor with @mention support (Tiptap + Tippy.js).
 - The frontend (`openaiImageGen.ts`) calls an **Appwrite Function** (`generate-image`) as a proxy — the OpenAI API key is never sent to the browser.
 - The function ID is set via `VITE_APPWRITE_IMAGE_FUNCTION_ID`.
 - The `OPENAI_API_KEY` lives only in the Appwrite Function's environment variables (set in the Appwrite Console).
+- The function only serves Appwrite user IDs listed in its `ALLOWED_USER_IDS` env var (comma-separated). It fails closed when unset — logging in alone is not enough, since anyone can create an Appwrite account with the public project ID.
 - The function is located at `functions/generate-image/` and must be deployed to Appwrite separately.
 - Appwrite Function timeout should be set to at least 120s (image generation can take 20–40s).
 

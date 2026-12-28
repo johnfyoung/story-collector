@@ -46,6 +46,8 @@ VITE_APPWRITE_BUCKET_STORIES=your-bucket-id
 # AI image generation (optional)
 # Deploy functions/generate-image to Appwrite and paste its ID here.
 # Set OPENAI_API_KEY in the Appwrite Function's environment — not here.
+# Also set ALLOWED_USER_IDS there (comma-separated Appwrite user IDs);
+# the function rejects everyone else, and everyone if it is unset.
 VITE_APPWRITE_IMAGE_FUNCTION_ID=your-function-id
 VITE_OPENAI_IMAGE_MODEL=gpt-image-2.5-flare
 

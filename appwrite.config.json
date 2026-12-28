@@ -1,0 +1,24 @@
+{
+    "projectId": "68cd943e00083d6be1dd",
+    "functions": [
+        {
+            "$id": "69e6cb1600273d7256fd",
+            "name": "Starter function",
+            "runtime": "node-18.0",
+            "execute": [
+                "users"
+            ],
+            "events": [],
+            "schedule": "",
+            "timeout": 120,
+            "enabled": true,
+            "logging": true,
+            "entrypoint": "src/main.js",
+            "commands": "npm install",
+            "scopes": [
+                "users.read"
+            ],
+            "path": "functions/generate-image"
+        }
+    ]
+}

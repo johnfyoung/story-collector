@@ -12,8 +12,21 @@ const REFERENCE_IMAGE_HOSTS = ['res.cloudinary.com']
 
 export default async ({ req, res, log, error }) => {
   // Appwrite sets this header only for executions made by a logged-in user
-  if (!req.headers['x-appwrite-user-id']) {
+  const userId = req.headers['x-appwrite-user-id']
+  if (!userId) {
     return res.json({ error: 'Authentication required' }, 401)
+  }
+
+  // Being logged in is not enough: anyone can create an Appwrite account with
+  // the public project ID. Only allowlisted users may spend OpenAI credits.
+  // Fails closed if ALLOWED_USER_IDS is not configured.
+  const allowedUserIds = (process.env.ALLOWED_USER_IDS ?? '')
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean)
+  if (!allowedUserIds.includes(userId)) {
+    error(`Rejected execution from non-allowlisted user=${userId}`)
+    return res.json({ error: 'Not authorized to generate images' }, 403)
   }
 
   const apiKey = process.env.OPENAI_API_KEY
